@@ -12625,6 +12625,11 @@
                 </owl:unionOf>
             </owl:Class>
         </rdfs:range>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#languageIsContextOfAppellationRelation"/>
+            <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#appellationRelation_role"/>
+            <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#relationHasSource"/>
+        </owl:propertyChainAxiom>
         <rdfs:comment xml:lang="en">Inverse of 'has or had language' object property.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="es">es o era lengua de</rdfs:label>
@@ -12633,7 +12638,7 @@
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
-                <rdf:value xml:lang="en">Added Appellation to the range in RiC-O 1.2, and adjusted rdfs:comment.</rdf:value>
+                <rdf:value xml:lang="en">Added Appellation to the range in RiC-O 1.2, adjusted rdfs:comment, and added a shortcut involving the languageIsContextOfAppellationRelation object property..</rdf:value>
             </rdf:Description>
         </skos:changeNote>
         <skos:changeNote>
