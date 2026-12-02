@@ -12937,14 +12937,15 @@
     </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#isOrWasMainLanguageOf -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#isOrWasMainLanguageOf">
-        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#isRelatedTo"/>
+        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#isOrWasLanguageOf"/>
         <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#hasOrHadMainLanguage"/>
         <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#Language"/>
         <rdfs:range>
             <owl:Class>
                 <owl:unionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#Agent"/>
-                    <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#RecordResource"/>
+                    <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#Record"/>
+                    <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#RecordPart"/>
                 </owl:unionOf>
             </owl:Class>
         </rdfs:range>
