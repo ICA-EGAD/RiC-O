@@ -5030,7 +5030,6 @@
     </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#hasOrHadAllMembersWithMainLanguage -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#hasOrHadAllMembersWithMainLanguage">
-        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#hasOrHadMainLanguage"/>
         <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#hasOrHadAllMembersWithLanguage"/>
         <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#isOrWasMainLanguageOfAllMembersOf"/>
         <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#RecordSet"/>
@@ -12966,7 +12965,6 @@
     </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#isOrWasMainLanguageOfAllMembersOf -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#isOrWasMainLanguageOfAllMembersOf">
-        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#isOrWasMainLanguageOf"/>
         <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#isOrWasLanguageOfAllMembersOf"/>
         <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#hasOrHadAllMembersWithMainLanguage"/>
         <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#Language"/>
