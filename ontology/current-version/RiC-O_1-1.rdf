@@ -6140,13 +6140,14 @@
         <rdfs:domain>
             <owl:Class>
                 <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#Agent"/>
-                    <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#RecordResource"/>
+                        <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#Agent"/>
+                        <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#Record"/>
+                        <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#RecordPart"/>
                 </owl:unionOf>
             </owl:Class>
         </rdfs:domain>
         <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#Language"/>
-        <rdfs:comment xml:lang="en">Connects an Agent or Record Resource to a Language that it mainly uses or used.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Connects an Agent, Record or Record Part to a Language that it mainly uses or used.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="en">has or had main language</rdfs:label>
         <skos:changeNote>
