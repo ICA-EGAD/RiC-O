@@ -828,6 +828,7 @@
                         <html:li>2026, November 17th: added new datatype property 'scale'; extended the domain of rico:hasAuthor to the union of
                             rico:Record and rico:RecordPart, and changed the range of the inverse relation rico:isAuthorOf similarly.</html:li>
                         <html:li>2026, November 25th: added new classes AgentLanguageRelation (along with a 'rolification' of it) and LanguageUsageType, as well as new object properties agentWithLanguageUsage, creationUsingLanguage, creationWithLanguageUsage, hasOrHadMainLanguage, hasOrHadAllMembersWithMainLanguage, hasOrHadSomeMembersWithMainLanguage, languageOfAppellation, performanceUsingLanguage, performanceWithLanguageUsage, performanceWithRole and an inverse for each of these. Added scope note to creationWithRole, and slightly adjusted its definition. Added Appellation to the domain of hasOrHadLanguage, and to the range of isOrWasLanguageOf. Made hasOrHadLanguage a shortcut for a property chain involving languageOfAppellation.</html:li>
+                        <html:li>2026, December 3th: renamed the 'languageOfAppellation' property (changed to 'appellationUsingLanguage'); added French and English labels to the 23 components created on November 25th.</html:li>
                     </html:ul>
                 </html:div>
             </html:div>
@@ -1223,7 +1224,15 @@
         <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#AgentLanguageRelation"/>
         <rdfs:comment xml:lang="en">Connects an AgentLanguageRelation to itself. Can stand for an instance of the AgentLanguageRelation class.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="fr">a le rôle de la Relation entre agents et langues</rdfs:label>
+        <rdfs:label xml:lang="es">desempeña el papel de la Relación entre agentes y lenguas</rdfs:label>
         <rdfs:label xml:lang="en">has the role of the Agent Language Relation</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -1240,7 +1249,15 @@
         <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#LanguageUsageType"/>
         <rdfs:comment xml:lang="en">Connects an AgentLanguageRelation to a LanguageUsageType.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="fr">agent avec comme type d’utilisation de la langue</rdfs:label>
+        <rdfs:label xml:lang="es">agente con tipo de uso de la lengua</rdfs:label>
         <rdfs:label xml:lang="en">agent with language usage</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -1333,6 +1350,30 @@
         <skos:scopeNote xml:lang="en">This property "rolifies" the AppellationRelation class. It should be used only when you have to manage instances
             of the AppellationRelation class, to connect each instance to itself, in order to be able to infer, using OWL-RL and property paths, the
             two shortcuts corresponding to this n-ary class.</skos:scopeNote>
+    </owl:ObjectProperty>
+    <!-- https://www.ica.org/standards/RiC/ontology#appellationUsingLanguage -->
+    <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#appellationUsingLanguage">
+        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#relationHasContext"/>
+        <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#languageIsContextOfAppellationRelation"/>
+        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#AppellationRelation"/>
+        <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#Language"/>
+        <rdfs:comment xml:lang="en">Connects an Appellation Relation to a Language.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="en">appellation using language</rdfs:label>
+        <rdfs:label xml:lang="fr">appellation utilisant la langue</rdfs:label>
+        <rdfs:label xml:lang="es">denominación mediante la lengua</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Renamed the property (was 'language of appellation'). Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-11-25</dc:date>
+                <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
     </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#asConcernsActivity -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#asConcernsActivity">
@@ -1726,7 +1767,15 @@
         <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#Language"/>
         <rdfs:comment xml:lang="en">Connects a Creation Relation to a Language.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="es">creación mediante la lengua</rdfs:label>
         <rdfs:label xml:lang="en">creation using language</rdfs:label>
+        <rdfs:label xml:lang="fr">création utilisant la langue</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -1743,7 +1792,15 @@
 <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#LanguageUsageType"/>
 <rdfs:comment xml:lang="en">Connects a CreationRelation to a LanguageUsageType.</rdfs:comment>
 <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+<rdfs:label xml:lang="es">creación con tipo de uso de la lengua</rdfs:label>  
+<rdfs:label xml:lang="fr">création avec comme type d’utilisation de la langue</rdfs:label>
 <rdfs:label xml:lang="en">creation with language usage</rdfs:label>
+<skos:changeNote>
+    <rdf:Description>
+       <dc:date>2026-12-03</dc:date>
+       <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+    </rdf:Description>
+</skos:changeNote>
 <skos:changeNote>
     <rdf:Description>
 	<dc:date>2026-11-25</dc:date>
@@ -5038,6 +5095,14 @@
             Record Set mainly use or used.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="en">has or had all members with main language</rdfs:label>
+        <rdfs:label xml:lang="fr">inclut ou a inclus des membres ayant tous pour langue principale</rdfs:label>
+        <rdfs:label xml:lang="es">incluye o incluía miembros, todos con lengua principal</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -5978,7 +6043,7 @@
         <owl:propertyChainAxiom rdf:parseType="Collection">
             <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#thingIsSourceOfRelation"/>
             <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#appellationRelation_role"/>
-            <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#languageOfAppellation"/>
+            <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#appellationUsingLanguage"/>
         </owl:propertyChainAxiom>
         <rdfs:comment xml:lang="en">Connects an Agent, Appellation, Record or Record Part to a Language that it uses or used.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
@@ -5988,7 +6053,7 @@
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
-                <rdf:value xml:lang="en">Added Appellation to the domain in RiC-O 1.2, adjusted the definition, and added a shortcut involving the languageOfAppellation object property.</rdf:value>
+                <rdf:value xml:lang="en">Added Appellation to the domain in RiC-O 1.2, adjusted the definition, and added a shortcut involving the appellationUsingLanguage object property.</rdf:value>
             </rdf:Description>
         </skos:changeNote>
         <skos:changeNote>
@@ -6148,7 +6213,15 @@
         <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#Language"/>
         <rdfs:comment xml:lang="en">Connects an Agent, Record or Record Part to a Language that it mainly uses or used.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="fr">a ou a eu pour langue principale</rdfs:label>
         <rdfs:label xml:lang="en">has or had main language</rdfs:label>
+        <rdfs:label xml:lang="es">tiene o tenía como lengua principal</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -7064,6 +7137,14 @@
             Record Set mainly use or used.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="en">has or had some members with main language</rdfs:label>
+        <rdfs:label xml:lang="fr">inclut ou a inclus des membres ayant pour langue principale</rdfs:label>
+        <rdfs:label xml:lang="es">incluye o incluía algunos miembros con lengua principal</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -12955,7 +13036,15 @@
         </rdfs:range>
         <rdfs:comment xml:lang="en">Inverse of 'has or had main language' object property.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="es">es o era lengua principal de</rdfs:label>
+        <rdfs:label xml:lang="fr">est ou a été la langue principale de</rdfs:label>
         <rdfs:label xml:lang="en">is or was main language of</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -12971,7 +13060,15 @@
         <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#RecordSet"/>
         <rdfs:comment xml:lang="en">Inverse of 'has or had all members with main language' object property.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="es">es o era lengua principal de todos los miembros de</rdfs:label>
+        <rdfs:label xml:lang="fr">est ou a été la langue principale de tous les membres de</rdfs:label>
         <rdfs:label xml:lang="en">is or was main language of all members of</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -12979,7 +13076,7 @@
             </rdf:Description>
         </skos:changeNote>
     </owl:ObjectProperty>
-    <!-- https://www.ica.org/standards/RiC/ontology#isOrWasMainLanguageOSomeMembersOf -->
+    <!-- https://www.ica.org/standards/RiC/ontology#isOrWasMainLanguageOfSomeMembersOf -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#isOrWasMainLanguageOfSomeMembersOf">
         <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#isOrWasLanguageOfSomeMembersOf"/>
         <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#hasOrHadSomeMembersWithMainLanguage"/>
@@ -12987,7 +13084,15 @@
         <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#RecordSet"/>
         <rdfs:comment xml:lang="en">Inverse of 'has or had some members with main language' object property.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="es">es o era lengua principal de algunos miembros de</rdfs:label>
+        <rdfs:label xml:lang="fr">est ou a été la langue principale de certains membres de</rdfs:label>
         <rdfs:label xml:lang="en">is or was main language of some members of</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -15493,12 +15598,20 @@
     <!-- https://www.ica.org/standards/RiC/ontology#languageIsContextOfAppellationRelation -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#languageIsContextOfAppellationRelation">
         <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#thingIsContextOfRelation"/>
-        <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#languageOfAppellation"/>
+        <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#appellationUsingLanguage"/>
         <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#Language"/>
         <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#AppellationRelation"/>
         <rdfs:comment xml:lang="en">Inverse of the 'language of appellation' object property.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="en">language is context of appellation relation</rdfs:label>
+        <rdfs:label xml:lang="fr">langue est le contexte de la relation d’appellation</rdfs:label>
+        <rdfs:label xml:lang="es">lengua es contexto de la relación de denominación</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -15515,6 +15628,14 @@
         <rdfs:comment xml:lang="en">Inverse of the 'creation using language' object property.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="en">language is context of creation relation</rdfs:label>
+        <rdfs:label xml:lang="fr">langue est le contexte de la relation de création</rdfs:label>
+        <rdfs:label xml:lang="es">lengua es contexto de la relación de creación</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -15531,6 +15652,14 @@
         <rdfs:comment xml:lang="en">Inverse of the 'performance using language' object property.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="en">language is context of performance relation</rdfs:label>
+        <rdfs:label xml:lang="fr">langue est le contexte de la relation entre activités et agents</rdfs:label>
+        <rdfs:label xml:lang="es">lengua es contexto de la relación de desarrollo funcional</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -15538,23 +15667,7 @@
             </rdf:Description>
         </skos:changeNote>
     </owl:ObjectProperty>
-    <!-- https://www.ica.org/standards/RiC/ontology#languageOfAppellation -->
-    <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#languageOfAppellation">
-        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#relationHasContext"/>
-        <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#languageIsContextOfAppellationRelation"/>
-        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#AppellationRelation"/>
-        <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#Language"/>
-        <rdfs:comment xml:lang="en">Connects an Appellation Relation to a Language.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
-        <rdfs:label xml:lang="en">language of appellation</rdfs:label>
-        <skos:changeNote>
-            <rdf:Description>
-                <dc:date>2026-11-25</dc:date>
-                <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
-            </rdf:Description>
-        </skos:changeNote>
-    </owl:ObjectProperty>
-    <!-- https://www.ica.org/standards/RiC/ontology#languageUsageIsContextOfAgentLanguageRelation -->
+   <!-- https://www.ica.org/standards/RiC/ontology#languageUsageIsContextOfAgentLanguageRelation -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#languageUsageIsContextOfAgentLanguageRelation">
         <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#thingIsContextOfRelation"/>
         <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#agentWithLanguageUsage"/>
@@ -15562,7 +15675,15 @@
         <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#AgentLanguageRelation"/>
         <rdfs:comment xml:lang="en">Inverse of the 'agent with language usage' object property.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
-        <rdfs:label xml:lang="en">language usage is context of agent-language relation</rdfs:label>
+        <rdfs:label xml:lang="en">language usage is context of agent language relation</rdfs:label>
+        <rdfs:label xml:lang="es">tipo de uso de lengua es contexto de la relación entre agentes y lenguas</rdfs:label>
+        <rdfs:label xml:lang="fr">type d’utilisation de langue est le contexte de la relation entre agents et langues</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -15579,6 +15700,14 @@
         <rdfs:comment xml:lang="en">Inverse of the 'creation with language usage' object property.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="en">language usage is context of creation relation</rdfs:label>
+        <rdfs:label xml:lang="es">tipo de uso de lengua es contexto de la relación de creación</rdfs:label>
+        <rdfs:label xml:lang="fr">type d’utilisation de langue est le contexte de la relation de création</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -15595,6 +15724,14 @@
         <rdfs:comment xml:lang="en">Inverse of the 'performance with language usage' object property.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="en">language usage is context of performance relation</rdfs:label>
+        <rdfs:label xml:lang="es">tipo de uso de lengua es contexto de la relación de desarrollo funcional</rdfs:label>
+        <rdfs:label xml:lang="fr">type d’utilisation de langue est le contexte de la relation entre activités et agents</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -16135,6 +16272,14 @@
         <rdfs:comment xml:lang="en">Connects a PerformanceRelation to a Language.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="en">performance using language</rdfs:label>
+        <rdfs:label xml:lang="es">relación de desarrollo funcional mediante la lengua</rdfs:label>
+        <rdfs:label xml:lang="fr">relation entre activités et agents utilisant la langue</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -16152,6 +16297,14 @@
         <rdfs:comment xml:lang="en">Connects a PerformanceRelation to a LanguageUsageType.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="en">performance with language usage</rdfs:label>
+        <rdfs:label xml:lang="es">relación de desarrollo funcional con tipo de uso de lengua</rdfs:label>
+        <rdfs:label xml:lang="fr">relation entre activités et agents avec pour type d’utilisation de la langue</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -16169,6 +16322,14 @@
         <rdfs:comment xml:lang="en">Connects a PerformanceRelation to a RoleType of the performing Agent or Agents.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="en">performance with role</rdfs:label>
+        <rdfs:label xml:lang="es">relación de desarrollo funcional con el rol de</rdfs:label>
+        <rdfs:label xml:lang="fr">relation entre activités et agents avec pour rôle</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -17857,7 +18018,15 @@
         <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#PerformanceRelation"/>
         <rdfs:comment xml:lang="en">Inverse of the 'performance with role' object property</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="es">rol es contexto de relación de desarrollo funcional</rdfs:label>
+        <rdfs:label xml:lang="fr">rôle est le contexte de la relation entre activités et agents</rdfs:label>
         <rdfs:label xml:lang="en">role is context of performance relation</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -22148,6 +22317,14 @@
         <rdfs:comment xml:lang="en">Connects at least one Language and at least one Agent that uses the language or languages. The Language or Languages is/are the source of the Relation and the Agent or Agents is/are the target.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="en">Agent Language Relation</rdfs:label>
+        <rdfs:label xml:lang="es">Relación entre agentes y lenguas</rdfs:label>
+        <rdfs:label xml:lang="fr">Relation entre agents et langues</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
@@ -24581,6 +24758,14 @@
         <rdfs:comment xml:lang="en">The type of usage of a Language or Languages in a given context, for instance by the Agent or Agents performing an Activity or creating a Record Resource or Instantiation.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="en">Language Usage Type</rdfs:label>
+        <rdfs:label xml:lang="es">Tipo de uso de la lengua</rdfs:label>
+        <rdfs:label xml:lang="fr">Type d’utilisation de la langue</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
