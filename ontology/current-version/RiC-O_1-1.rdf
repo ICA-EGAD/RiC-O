@@ -829,6 +829,7 @@
                             rico:Record and rico:RecordPart, and changed the range of the inverse relation rico:isAuthorOf similarly.</html:li>
                         <html:li>2026, November 25th: added new classes AgentLanguageRelation (along with a 'rolification' of it) and LanguageUsageType, as well as new object properties agentWithLanguageUsage, creationUsingLanguage, creationWithLanguageUsage, hasOrHadMainLanguage, hasOrHadAllMembersWithMainLanguage, hasOrHadSomeMembersWithMainLanguage, languageOfAppellation, performanceUsingLanguage, performanceWithLanguageUsage, performanceWithRole and an inverse for each of these. Added scope note to creationWithRole, and slightly adjusted its definition. Added Appellation to the domain of hasOrHadLanguage, and to the range of isOrWasLanguageOf. Made hasOrHadLanguage a shortcut for a property chain involving languageOfAppellation.</html:li>
                         <html:li>2026, December 3th: renamed the 'languageOfAppellation' property (changed to 'appellationUsingLanguage'); added French and English labels to the 23 components created on November 25th.</html:li>
+                        <html:li>2026, December 7th: added two datatype properties with domain Instantiation, 'accessURL' and 'downloadURL'.</html:li>
                     </html:ul>
                 </html:div>
             </html:div>
@@ -18880,6 +18881,24 @@
     <owl:DatatypeProperty rdf:about="http://www.w3.org/ns/dcat#version">
         <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/dcat"/>
     </owl:DatatypeProperty>
+    <!-- https://www.ica.org/standards/RiC/ontology#accessURL -->
+    <owl:DatatypeProperty rdf:about="https://www.ica.org/standards/RiC/ontology#accessURL">
+        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#Instantiation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+        <rdfs:comment xml:lang="en">A URL that can be used to access a digital instantiation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="en">access URL</rdfs:label>
+        <rdfs:label xml:lang="fr">URL d’accès</rdfs:label>
+        <rdfs:label xml:lang="es">URL de acceso</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-07</dc:date>
+                <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+        <skos:scopeNote xml:lang="en">This property should to be used to provide a way to access the entire digital instantiation described; it should not be used if the entire instantiation cannot be accessed due to some rules or technical restrictions. Before using it, it is of course recommended to ensure that the URL provided is sufficiently stable (e.g. is a permalink, URI, etc.). Note that the URL might be the one of a web page that embeds the instantiation, or else be the URL of the proper digital instantiation. In such a case, it is recommended to use the downloadURL subproperty.
+        </skos:scopeNote>
+    </owl:DatatypeProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#accruals -->
     <owl:DatatypeProperty rdf:about="https://www.ica.org/standards/RiC/ontology#accruals">
         <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#RecordSet"/>
@@ -19655,6 +19674,23 @@
         <skos:scopeNote xml:lang="en">Provided for usability reasons. May be deprecated and removed later on. Use only if you don't use Date classes
             for handling dates.</skos:scopeNote>
         <RiCCMCorrespondingComponent xml:lang="en">Datatype property specialized implementation of RiC-E18 (Date entity)</RiCCMCorrespondingComponent>
+    </owl:DatatypeProperty>
+    <!-- https://www.ica.org/standards/RiC/ontology#downloadURL -->
+    <owl:DatatypeProperty rdf:about="https://www.ica.org/standards/RiC/ontology#downloadURL">
+        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#accessURL"/>
+        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#Instantiation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+        <rdfs:comment xml:lang="en">A URL that can be used to directly download a digital instantiation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="en">download URL</rdfs:label>
+        <rdfs:label xml:lang="es">URL de descarga</rdfs:label>
+        <rdfs:label xml:lang="fr">URL de téléchargement</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-07</dc:date>
+                <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
     </owl:DatatypeProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#duration -->
     <owl:DatatypeProperty rdf:about="https://www.ica.org/standards/RiC/ontology#duration">
