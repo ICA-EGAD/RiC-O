@@ -842,13 +842,7 @@
             </html:div>
         </skos:historyNote>
     </owl:Ontology>
-    <!--
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // Annotation properties
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
+    <!-- /////////////////////////////////////////////////////////////////////////////////////// // // Annotation properties // /////////////////////////////////////////////////////////////////////////////////////// -->
     <!-- http://creativecommons.org/ns#license -->
     <owl:AnnotationProperty rdf:about="http://creativecommons.org/ns#license">
         <rdfs:isDefinedBy rdf:resource="http://creativecommons.org/ns#"/>
@@ -985,13 +979,7 @@
         </skos:changeNote>
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
     </owl:AnnotationProperty>
-    <!--
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // Object Properties
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
+    <!-- /////////////////////////////////////////////////////////////////////////////////////// // // Object Properties // /////////////////////////////////////////////////////////////////////////////////////// -->
     <!-- http://www.w3.org/2004/02/skos/core#broader -->
     <owl:ObjectProperty rdf:about="http://www.w3.org/2004/02/skos/core#broader">
         <owl:inverseOf rdf:resource="http://www.w3.org/2004/02/skos/core#narrower"/>
@@ -18922,10 +18910,10 @@
         </skos:changeNote>
         <skos:scopeNote xml:lang="en">This property should to be used to store a URL providing access to the entire digital Instantiation described.
             It should not be used if only part of this Instantiation is accessible due to privacy, technical, or other restrictions, e.g. for a
-            digitalisation of a textual Record in which certain pages are fully or partially omitted or obfuscated. It is of course
-            recommended to ensure that the URL provided is sufficiently stable (e.g. a permalink). The URL might be that of
-            a web page that embeds the Instantiation, or a URL of the Instantiation itself. It is recommended to use the 'downloadURL' subproperty in the latter case.</skos:scopeNote>
-        </owl:DatatypeProperty>
+            digitalisation of a textual Record in which certain pages are fully or partially omitted or obfuscated. It is of course recommended to
+            ensure that the URL provided is sufficiently stable (e.g. a permalink). The URL might be that of a web page that embeds the Instantiation,
+            or a URL of the Instantiation itself. It is recommended to use the 'downloadURL' subproperty in the latter case.</skos:scopeNote>
+    </owl:DatatypeProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#accruals -->
     <owl:DatatypeProperty rdf:about="https://www.ica.org/standards/RiC/ontology#accruals">
         <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#RecordSet"/>
@@ -21882,13 +21870,7 @@
             direction in which the text runs. In practice, measuring width may involve change of altitude (for example, the width of a football pitch
             that slopes from one side to the other). </skos:scopeNote>
     </owl:DatatypeProperty>
-    <!--
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // Classes
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
+    <!-- /////////////////////////////////////////////////////////////////////////////////////// // // Classes // /////////////////////////////////////////////////////////////////////////////////////// -->
     <!-- http://purl.org/vocommons/voaf#Vocabulary -->
     <owl:Class rdf:about="http://purl.org/vocommons/voaf#Vocabulary">
         <rdfs:isDefinedBy rdf:resource="http://purl.org/vocommons/voaf"/>
@@ -28141,13 +28123,7 @@
         </skos:changeNote>
         <RiCCMCorrespondingComponent xml:lang="en">Class implementation of RiC-R046 and RiR046i relations</RiCCMCorrespondingComponent>
     </owl:Class>
-    <!--
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // Individuals
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
+    <!-- /////////////////////////////////////////////////////////////////////////////////////// // // Individuals // /////////////////////////////////////////////////////////////////////////////////////// -->
     <!-- https://www.ica.org/standards/RiC/ontology -->
     <owl:NamedIndividual rdf:about="https://www.ica.org/standards/RiC/ontology">
         <rdf:type rdf:resource="http://purl.org/vocommons/voaf#Vocabulary"/>
