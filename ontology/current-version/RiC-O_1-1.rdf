@@ -827,20 +827,22 @@
                             directly an Agent to an Activity Type. Made it a shortcut for two property paths.</html:li>
                         <html:li>2026, November 17th: added new datatype property 'scale'; extended the domain of rico:hasAuthor to the union of
                             rico:Record and rico:RecordPart, and changed the range of the inverse relation rico:isAuthorOf similarly.</html:li>
-                        <html:li>2026, November 25th: added new classes AgentLanguageRelation (along with a 'rolification' of it) and LanguageUsageType, as well as new object properties agentWithLanguageUsage, creationUsingLanguage, creationWithLanguageUsage, hasOrHadMainLanguage, hasOrHadAllMembersWithMainLanguage, hasOrHadSomeMembersWithMainLanguage, languageOfAppellation, performanceUsingLanguage, performanceWithLanguageUsage, performanceWithRole and an inverse for each of these. Added scope note to creationWithRole, and slightly adjusted its definition. Added Appellation to the domain of hasOrHadLanguage, and to the range of isOrWasLanguageOf. Made hasOrHadLanguage a shortcut for a property chain involving languageOfAppellation.</html:li>
-                        <html:li>2026, December 3th: renamed the 'languageOfAppellation' property (changed to 'appellationUsingLanguage'); added French and English labels to the 23 components created on November 25th.</html:li>
+                        <html:li>2026, November 25th: added new classes AgentLanguageRelation (along with a 'rolification' of it) and
+                            LanguageUsageType, as well as new object properties agentWithLanguageUsage, creationUsingLanguage,
+                            creationWithLanguageUsage, hasOrHadMainLanguage, hasOrHadAllMembersWithMainLanguage, hasOrHadSomeMembersWithMainLanguage,
+                            languageOfAppellation, performanceUsingLanguage, performanceWithLanguageUsage, performanceWithRole and an inverse for each
+                            of these. Added scope note to creationWithRole, and slightly adjusted its definition. Added Appellation to the domain of
+                            hasOrHadLanguage, and to the range of isOrWasLanguageOf. Made hasOrHadLanguage a shortcut for a property chain involving
+                            languageOfAppellation.</html:li>
+                        <html:li>2026, December 3th: renamed the 'languageOfAppellation' property (changed to 'appellationUsingLanguage'); added
+                            French and English labels to the 23 components created on November 25th.</html:li>
+                        <html:li>2026, December 7th: added two datatype properties with domain Instantiation, 'accessURL' and 'downloadURL'.</html:li>
                     </html:ul>
                 </html:div>
             </html:div>
         </skos:historyNote>
     </owl:Ontology>
-    <!--
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // Annotation properties
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
+    <!-- /////////////////////////////////////////////////////////////////////////////////////// // // Annotation properties // /////////////////////////////////////////////////////////////////////////////////////// -->
     <!-- http://creativecommons.org/ns#license -->
     <owl:AnnotationProperty rdf:about="http://creativecommons.org/ns#license">
         <rdfs:isDefinedBy rdf:resource="http://creativecommons.org/ns#"/>
@@ -977,13 +979,7 @@
         </skos:changeNote>
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
     </owl:AnnotationProperty>
-    <!--
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // Object Properties
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
+    <!-- /////////////////////////////////////////////////////////////////////////////////////// // // Object Properties // /////////////////////////////////////////////////////////////////////////////////////// -->
     <!-- http://www.w3.org/2004/02/skos/core#broader -->
     <owl:ObjectProperty rdf:about="http://www.w3.org/2004/02/skos/core#broader">
         <owl:inverseOf rdf:resource="http://www.w3.org/2004/02/skos/core#narrower"/>
@@ -1222,7 +1218,8 @@
         <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#relation_role"/>
         <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#AgentLanguageRelation"/>
         <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#AgentLanguageRelation"/>
-        <rdfs:comment xml:lang="en">Connects an AgentLanguageRelation to itself. Can stand for an instance of the AgentLanguageRelation class.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Connects an AgentLanguageRelation to itself. Can stand for an instance of the AgentLanguageRelation
+            class.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="fr">a le rôle de la Relation entre agents et langues</rdfs:label>
         <rdfs:label xml:lang="es">desempeña el papel de la Relación entre agentes y lenguas</rdfs:label>
@@ -1239,7 +1236,8 @@
                 <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
             </rdf:Description>
         </skos:changeNote>
-        <skos:scopeNote xml:lang="en">This property "rolifies" the AgentLanguageRelation class. It is intended to be used only for technical aspects of ontology design.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">This property "rolifies" the AgentLanguageRelation class. It is intended to be used only for technical aspects
+            of ontology design.</skos:scopeNote>
     </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#agentWithLanguageUsage -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#agentWithLanguageUsage">
@@ -1264,7 +1262,9 @@
                 <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
             </rdf:Description>
         </skos:changeNote>
-        <skos:scopeNote xml:lang="en">Should only be used for a Agent Language Relation involving more than one Agent or Language if the usage type is applicable to all of them; if not, distinct Agent Language Relations with the same source(s) and target(s) should be used.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">Should only be used for a Agent Language Relation involving more than one Agent or Language if the usage type is
+            applicable to all of them; if not, distinct Agent Language Relations with the same source(s) and target(s) should be
+            used.</skos:scopeNote>
     </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#agentTemporalRelation_role -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#agentTemporalRelation_role">
@@ -1782,32 +1782,36 @@
                 <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
             </rdf:Description>
         </skos:changeNote>
-<skos:scopeNote xml:lang="en">The object property 'creation with language usage' can be used to specify the way in which the Language was used. Should only be used if the Language was used by, or is otherwise equally applicable to, all of the Agents involved in a Creation Relation; if not, distinct Creation Relations with the same source(s) should be used.</skos:scopeNote>
-</owl:ObjectProperty>
-<!-- https://www.ica.org/standards/RiC/ontology#creationWithLanguageUsage -->
-<owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#creationWithLanguageUsage">
-<rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#relationHasContext"/>
-<owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#languageUsageIsContextOfCreationRelation"/>
-<rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#CreationRelation"/>
-<rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#LanguageUsageType"/>
-<rdfs:comment xml:lang="en">Connects a CreationRelation to a LanguageUsageType.</rdfs:comment>
-<rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
-<rdfs:label xml:lang="es">creación con tipo de uso de la lengua</rdfs:label>
-<rdfs:label xml:lang="fr">création avec comme type d’utilisation de la langue</rdfs:label>
-<rdfs:label xml:lang="en">creation with language usage</rdfs:label>
-<skos:changeNote>
-    <rdf:Description>
-       <dc:date>2026-12-03</dc:date>
-       <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
-    </rdf:Description>
-</skos:changeNote>
-<skos:changeNote>
-    <rdf:Description>
-	<dc:date>2026-11-25</dc:date>
-	<rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
-    </rdf:Description>
-</skos:changeNote>
-<skos:scopeNote xml:lang="en">Should only be used for a Creation Relation having more than one Language in its context if the usage type is applicable to all of the Languages involved; if not, distinct Creation Relations with the same source(s) and target(s) should be used.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">The object property 'creation with language usage' can be used to specify the way in which the Language was
+            used. Should only be used if the Language was used by, or is otherwise equally applicable to, all of the Agents involved in a Creation
+            Relation; if not, distinct Creation Relations with the same source(s) should be used.</skos:scopeNote>
+    </owl:ObjectProperty>
+    <!-- https://www.ica.org/standards/RiC/ontology#creationWithLanguageUsage -->
+    <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#creationWithLanguageUsage">
+        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#relationHasContext"/>
+        <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#languageUsageIsContextOfCreationRelation"/>
+        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#CreationRelation"/>
+        <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#LanguageUsageType"/>
+        <rdfs:comment xml:lang="en">Connects a CreationRelation to a LanguageUsageType.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="es">creación con tipo de uso de la lengua</rdfs:label>
+        <rdfs:label xml:lang="fr">création avec comme type d’utilisation de la langue</rdfs:label>
+        <rdfs:label xml:lang="en">creation with language usage</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-03</dc:date>
+                <rdf:value xml:lang="en">Added labels in French and Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-11-25</dc:date>
+                <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+        <skos:scopeNote xml:lang="en">Should only be used for a Creation Relation having more than one Language in its context if the usage type is
+            applicable to all of the Languages involved; if not, distinct Creation Relations with the same source(s) and target(s) should be
+            used.</skos:scopeNote>
     </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#creationWithRole -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#creationWithRole">
@@ -1815,7 +1819,8 @@
         <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#roleIsContextOfCreationRelation"/>
         <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#CreationRelation"/>
         <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#RoleType"/>
-        <rdfs:comment xml:lang="en">Connects a CreationRelation to a RoleType that the creator Agent or Agents has/have in the creation process</rdfs:comment>
+        <rdfs:comment xml:lang="en">Connects a CreationRelation to a RoleType that the creator Agent or Agents has/have in the creation
+            process</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="es">creación con el rol de</rdfs:label>
         <rdfs:label xml:lang="fr">création avec pour rôle</rdfs:label>
@@ -1838,7 +1843,8 @@
                 <rdf:value xml:lang="en">Added a new rdfs:label in French.</rdf:value>
             </rdf:Description>
         </skos:changeNote>
-        <skos:scopeNote xml:lang="en">Should only be used for a Creation Relation involving more than one Agent if every Agent has the same Role Type; if not, distinct Creation Relations with the same source(s) should be used.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">Should only be used for a Creation Relation involving more than one Agent if every Agent has the same Role Type;
+            if not, distinct Creation Relations with the same source(s) should be used.</skos:scopeNote>
     </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#derivationRelation_role -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#derivationRelation_role">
@@ -5091,8 +5097,8 @@
         <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#isOrWasMainLanguageOfAllMembersOf"/>
         <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#RecordSet"/>
         <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#Language"/>
-        <rdfs:comment xml:lang="en">Connects a Record Set and a Language that all the Records or Record Parts that are or were included in the
-            Record Set mainly use or used.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Connects a Record Set and a Language that all the Records or Record Parts that are or were included in the Record
+            Set mainly use or used.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="en">has or had all members with main language</rdfs:label>
         <rdfs:label xml:lang="fr">inclut ou a inclus des membres ayant tous pour langue principale</rdfs:label>
@@ -6053,7 +6059,8 @@
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
-                <rdf:value xml:lang="en">Added Appellation to the domain in RiC-O 1.2, adjusted the definition, and added a shortcut involving the appellationUsingLanguage object property.</rdf:value>
+                <rdf:value xml:lang="en">Added Appellation to the domain in RiC-O 1.2, adjusted the definition, and added a shortcut involving the
+                    appellationUsingLanguage object property.</rdf:value>
             </rdf:Description>
         </skos:changeNote>
         <skos:changeNote>
@@ -6204,9 +6211,9 @@
         <rdfs:domain>
             <owl:Class>
                 <owl:unionOf rdf:parseType="Collection">
-                        <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#Agent"/>
-                        <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#Record"/>
-                        <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#RecordPart"/>
+                    <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#Agent"/>
+                    <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#Record"/>
+                    <rdf:Description rdf:about="https://www.ica.org/standards/RiC/ontology#RecordPart"/>
                 </owl:unionOf>
             </owl:Class>
         </rdfs:domain>
@@ -12718,7 +12725,8 @@
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2026-11-25</dc:date>
-                <rdf:value xml:lang="en">Added Appellation to the range in RiC-O 1.2, adjusted rdfs:comment, and added a shortcut involving the languageIsContextOfAppellationRelation object property..</rdf:value>
+                <rdf:value xml:lang="en">Added Appellation to the range in RiC-O 1.2, adjusted rdfs:comment, and added a shortcut involving the
+                    languageIsContextOfAppellationRelation object property..</rdf:value>
             </rdf:Description>
         </skos:changeNote>
         <skos:changeNote>
@@ -15667,7 +15675,7 @@
             </rdf:Description>
         </skos:changeNote>
     </owl:ObjectProperty>
-   <!-- https://www.ica.org/standards/RiC/ontology#languageUsageIsContextOfAgentLanguageRelation -->
+    <!-- https://www.ica.org/standards/RiC/ontology#languageUsageIsContextOfAgentLanguageRelation -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#languageUsageIsContextOfAgentLanguageRelation">
         <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#thingIsContextOfRelation"/>
         <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#agentWithLanguageUsage"/>
@@ -16286,7 +16294,9 @@
                 <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
             </rdf:Description>
         </skos:changeNote>
-        <skos:scopeNote xml:lang="en">Should only be used if the Language was used by, or is otherwise equally applicable to, all of the Agents involved in a Performance Relation; if not, distinct Performance Relations with the same source(s) should be used. The object property 'performance with language usage' can be used in addition, to specify the way in which the Language was used. </skos:scopeNote>
+        <skos:scopeNote xml:lang="en">Should only be used if the Language was used by, or is otherwise equally applicable to, all of the Agents
+            involved in a Performance Relation; if not, distinct Performance Relations with the same source(s) should be used. The object property
+            'performance with language usage' can be used in addition, to specify the way in which the Language was used. </skos:scopeNote>
     </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#performanceWithLanguageUsage -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#performanceWithLanguageUsage">
@@ -16311,7 +16321,9 @@
                 <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
             </rdf:Description>
         </skos:changeNote>
-        <skos:scopeNote xml:lang="en">Should only be used for a Performance Relation having more than one Language in its context if the usage type is applicable to all of the Languages involved; if not, distinct Performance Relations with the same source(s) and target(s) should be used.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">Should only be used for a Performance Relation having more than one Language in its context if the usage type is
+            applicable to all of the Languages involved; if not, distinct Performance Relations with the same source(s) and target(s) should be
+            used.</skos:scopeNote>
     </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#performanceWithRole -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#performanceWithRole">
@@ -16336,7 +16348,8 @@
                 <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
             </rdf:Description>
         </skos:changeNote>
-        <skos:scopeNote xml:lang="en">Should only be used for a Performance Relation involving more than one Agent if every Agent has the same Role Type; if not, distinct Performance Relations with the same source(s) should be used.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">Should only be used for a Performance Relation involving more than one Agent if every Agent has the same Role
+            Type; if not, distinct Performance Relations with the same source(s) should be used.</skos:scopeNote>
     </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#performsOrPerformed -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#performsOrPerformed">
@@ -18880,6 +18893,27 @@
     <owl:DatatypeProperty rdf:about="http://www.w3.org/ns/dcat#version">
         <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/dcat"/>
     </owl:DatatypeProperty>
+    <!-- https://www.ica.org/standards/RiC/ontology#accessURL -->
+    <owl:DatatypeProperty rdf:about="https://www.ica.org/standards/RiC/ontology#accessURL">
+        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#Instantiation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+        <rdfs:comment xml:lang="en">A URL that can be used to access a digital Instantiation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="en">access URL</rdfs:label>
+        <rdfs:label xml:lang="fr">URL d’accès</rdfs:label>
+        <rdfs:label xml:lang="es">URL de acceso</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-07</dc:date>
+                <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+        <skos:scopeNote xml:lang="en">This property should to be used to store a URL providing access to the entire digital Instantiation described.
+            It should not be used if only part of this Instantiation is accessible due to privacy, technical, or other restrictions, e.g. for a
+            digitalisation of a textual Record in which certain pages are fully or partially omitted or obfuscated. It is of course recommended to
+            ensure that the URL provided is sufficiently stable (e.g. a permalink). The URL might be that of a web page that embeds the Instantiation,
+            or a URL of the Instantiation itself. It is recommended to use the 'downloadURL' subproperty in the latter case.</skos:scopeNote>
+    </owl:DatatypeProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#accruals -->
     <owl:DatatypeProperty rdf:about="https://www.ica.org/standards/RiC/ontology#accruals">
         <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#RecordSet"/>
@@ -19655,6 +19689,26 @@
         <skos:scopeNote xml:lang="en">Provided for usability reasons. May be deprecated and removed later on. Use only if you don't use Date classes
             for handling dates.</skos:scopeNote>
         <RiCCMCorrespondingComponent xml:lang="en">Datatype property specialized implementation of RiC-E18 (Date entity)</RiCCMCorrespondingComponent>
+    </owl:DatatypeProperty>
+    <!-- https://www.ica.org/standards/RiC/ontology#downloadURL -->
+    <owl:DatatypeProperty rdf:about="https://www.ica.org/standards/RiC/ontology#downloadURL">
+        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#accessURL"/>
+        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#Instantiation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+        <rdfs:comment xml:lang="en">A URL that can be used to directly download a digital Instantiation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="en">download URL</rdfs:label>
+        <rdfs:label xml:lang="es">URL de descarga</rdfs:label>
+        <rdfs:label xml:lang="fr">URL de téléchargement</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-07</dc:date>
+                <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+        <skos:scopeNote xml:lang="en">Given an Instantiation of a Record Resource, such as an image file, and a web page which embeds it via an 'img'
+            element, this property can be used to store the URL of the image file directly as its value. It should not be used to express the URL of
+            the web page itself; the super-property 'accessURL' can be used instead for the latter.</skos:scopeNote>
     </owl:DatatypeProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#duration -->
     <owl:DatatypeProperty rdf:about="https://www.ica.org/standards/RiC/ontology#duration">
@@ -21816,13 +21870,7 @@
             direction in which the text runs. In practice, measuring width may involve change of altitude (for example, the width of a football pitch
             that slopes from one side to the other). </skos:scopeNote>
     </owl:DatatypeProperty>
-    <!--
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // Classes
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
+    <!-- /////////////////////////////////////////////////////////////////////////////////////// // // Classes // /////////////////////////////////////////////////////////////////////////////////////// -->
     <!-- http://purl.org/vocommons/voaf#Vocabulary -->
     <owl:Class rdf:about="http://purl.org/vocommons/voaf#Vocabulary">
         <rdfs:isDefinedBy rdf:resource="http://purl.org/vocommons/voaf"/>
@@ -22314,7 +22362,8 @@
                 <owl:onClass rdf:resource="https://www.ica.org/standards/RiC/ontology#Agent"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:comment xml:lang="en">Connects at least one Language and at least one Agent that uses the language or languages. The Language or Languages is/are the source of the Relation and the Agent or Agents is/are the target.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Connects at least one Language and at least one Agent that uses the language or languages. The Language or
+            Languages is/are the source of the Relation and the Agent or Agents is/are the target.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="en">Agent Language Relation</rdfs:label>
         <rdfs:label xml:lang="es">Relación entre agentes y lenguas</rdfs:label>
@@ -24755,7 +24804,8 @@
     <!-- https://www.ica.org/standards/RiC/ontology#LanguageUsageType -->
     <owl:Class rdf:about="https://www.ica.org/standards/RiC/ontology#LanguageUsageType">
         <rdfs:subClassOf rdf:resource="https://www.ica.org/standards/RiC/ontology#Type"/>
-        <rdfs:comment xml:lang="en">The type of usage of a Language or Languages in a given context, for instance by the Agent or Agents performing an Activity or creating a Record Resource or Instantiation.</rdfs:comment>
+        <rdfs:comment xml:lang="en">The type of usage of a Language or Languages in a given context, for instance by the Agent or Agents performing an
+            Activity or creating a Record Resource or Instantiation.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
         <rdfs:label xml:lang="en">Language Usage Type</rdfs:label>
         <rdfs:label xml:lang="es">Tipo de uso de la lengua</rdfs:label>
@@ -24772,7 +24822,11 @@
                 <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
             </rdf:Description>
         </skos:changeNote>
-        <skos:scopeNote xml:lang="en">Can be used in connection with a Creation Relation, for example to express that a Language was the mother tongue or working language of the creator of a Record Resource or Instantiation, or was the language a first draft of a Record Resource or Instantiation was created in. Can also be used in connection with a Performance Relation, for example to express that a Language was the primary one used during performance of an Activity, or that a translation was made into that Language live; or to express, say, that a Language was used by an interviewee during performance of an Activity.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">Can be used in connection with a Creation Relation, for example to express that a Language was the mother tongue
+            or working language of the creator of a Record Resource or Instantiation, or was the language a first draft of a Record Resource or
+            Instantiation was created in. Can also be used in connection with a Performance Relation, for example to express that a Language was the
+            primary one used during performance of an Activity, or that a translation was made into that Language live; or to express, say, that a
+            Language was used by an interviewee during performance of an Activity.</skos:scopeNote>
     </owl:Class>
     <!-- https://www.ica.org/standards/RiC/ontology#LeadershipRelation -->
     <owl:Class rdf:about="https://www.ica.org/standards/RiC/ontology#LeadershipRelation">
@@ -28069,13 +28123,7 @@
         </skos:changeNote>
         <RiCCMCorrespondingComponent xml:lang="en">Class implementation of RiC-R046 and RiR046i relations</RiCCMCorrespondingComponent>
     </owl:Class>
-    <!--
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // Individuals
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
+    <!-- /////////////////////////////////////////////////////////////////////////////////////// // // Individuals // /////////////////////////////////////////////////////////////////////////////////////// -->
     <!-- https://www.ica.org/standards/RiC/ontology -->
     <owl:NamedIndividual rdf:about="https://www.ica.org/standards/RiC/ontology">
         <rdf:type rdf:resource="http://purl.org/vocommons/voaf#Vocabulary"/>
