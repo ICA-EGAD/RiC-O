@@ -837,6 +837,14 @@
                         <html:li>2026, December 3th: renamed the 'languageOfAppellation' property (changed to 'appellationUsingLanguage'); added
                             French and English labels to the 23 components created on November 25th.</html:li>
                         <html:li>2026, December 7th: added two datatype properties with domain Instantiation, 'accessURL' and 'downloadURL'.</html:li>
+                        <html:li>2026, December 21st: added the class and properties needed to allow for a precise description of the certainty of a
+                            given n-ary Relation: the 'Certainty' class, subclass of rico:Concept; the 'relationHasCertainty' object property to
+                            connect a given Relation to a Certainty (and the inverse property); the 'certaintyQualifier' datatype property, to qualify
+                            a given Certainty; the boolean 'relationIsUncertain' datatype property, to be able to simply state that a Relation is
+                            uncertain or certain; the 'certaintyOfThingInRelation' to connect the Certainty to an entity involved in the
+                            Relation, in order to state that the Certainty more specifically applies to this entity (and the inverse property). Renamed
+                            'isEvidencedBy' to 'relationHasEvidence'; same for the inverse 'evidences' property, renamed to 'isEvidenceForRelation'.
+                            Added a 'certaintyHasEvidence' property and its inverse property.</html:li>
                     </html:ul>
                 </html:div>
             </html:div>
@@ -1572,6 +1580,50 @@
         <skos:scopeNote xml:lang="en">This property "rolifies" the AuthorshipRelation class. It should be used only when you have to manage instances
             of the AuthorshipRelation class, to connect each instance to itself, in order to be able to infer, using OWL-RL and property paths, the
             two shortcuts corresponding to this n-ary class.</skos:scopeNote>
+    </owl:ObjectProperty>
+    <!-- https://www.ica.org/standards/RiC/ontology#certaintyHasEvidence -->
+    <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#certaintyHasEvidence">
+        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#isRelatedTo"/>
+        <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#isEvidenceForCertainty"/>
+        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#Certainty"/>
+        <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#RecordResource"/>
+        <rdfs:comment xml:lang="en">Connects the Certainty of a given Relation to a Record Resource that provides evidence for the qualification of
+            that Certainty.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="en">certainty has evidence</rdfs:label>
+        <rdfs:label xml:lang="es">certeza está atestiguada por</rdfs:label>
+        <rdfs:label xml:lang="fr">certitude est attestée par</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-21</dc:date>
+                <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+        <skos:scopeNote xml:lang="fr">If you do not wish to use the Certainty class but still want to link the Relation to a Record Resource that
+            provides evidence for that Relation, use the 'relation has evidence' property.</skos:scopeNote>
+    </owl:ObjectProperty>
+    <!-- https://www.ica.org/standards/RiC/ontology#certaintyOfThingInRelation -->
+    <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#certaintyOfThingInRelation">
+        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#isRelatedTo"/>
+        <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#thingInRelationWithCertainty"/>
+        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#Certainty"/>
+        <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#Thing"/>
+        <rdfs:comment xml:lang="en">Connects the Certainty of a given Relation to a Thing involved in the Relation, to which that Certainty applies
+            more specifically.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="en">certainty of thing in relation</rdfs:label>
+        <rdfs:label xml:lang="es">certeza de la cosa en la relación</rdfs:label>
+        <rdfs:label xml:lang="fr">certitude de la chose dans la relation</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-21</dc:date>
+                <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+        <skos:scopeNote xml:lang="en">The property can target any Thing involved in the Relation, whatever role this Thing plays in the Relation
+            (source, target or context entity). It can be useful, for example, to specify that there is some uncertainty regarding, not the existence
+            of a Relation between several agents, nor the involvement of those agents in the Relation, but rather the Date of the Relation. That a
+            Certainty class be used in conjunction with only one Relation class is a prerequisite for use of this object property.</skos:scopeNote>
     </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#childRelation_role -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#childRelation_role">
@@ -2349,41 +2401,6 @@
         <skos:scopeNote xml:lang="en">This property "rolifies" the EventRelation class. It should be used only when you have to manage instances of
             the EventRelation class, to connect each instance to itself, in order to be able to infer, using OWL-RL and property paths, the two
             shortcuts corresponding to this n-ary class.</skos:scopeNote>
-    </owl:ObjectProperty>
-    <!-- https://www.ica.org/standards/RiC/ontology#evidences -->
-    <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#evidences">
-        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#thingIsConnectedToRelation"/>
-        <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#isEvidencedBy"/>
-        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#RecordResource"/>
-        <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#Relation"/>
-        <rdfs:comment xml:lang="en">Connects a Record Resource to a Relation, when the first is used for proving the existence of the second one, or
-            for describing it.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
-        <rdfs:label xml:lang="fr">atteste de</rdfs:label>
-        <rdfs:label xml:lang="en">evidences</rdfs:label>
-        <rdfs:label xml:lang="es">evidencia</rdfs:label>
-        <skos:changeNote>
-            <rdf:Description>
-                <dc:date>2023-12-27</dc:date>
-                <rdf:value xml:lang="en">Renamed the object property (was 'is source of') and reduced its domain to Record Resource (the domain was
-                    the union of Record Resource and Agent) and its range to Relation (the range was the union of Record Resource and Relation).
-                    Consequently updated the superproperty, the labels, and added a rico:RiCCMCorrespondingComponent. Same for the inverse object
-                    property.</rdf:value>
-            </rdf:Description>
-        </skos:changeNote>
-        <skos:changeNote>
-            <rdf:Description>
-                <dc:date>2023-11-02</dc:date>
-                <rdf:value xml:lang="en">Added a new rdfs:label in Spanish.</rdf:value>
-            </rdf:Description>
-        </skos:changeNote>
-        <skos:changeNote>
-            <rdf:Description>
-                <dc:date>2023-08-28</dc:date>
-                <rdf:value xml:lang="en">Added a new rdfs:label in French.</rdf:value>
-            </rdf:Description>
-        </skos:changeNote>
-        <RiCCMCorrespondingComponent xml:lang="en">Inverse of 'is evidenced by' object property.</RiCCMCorrespondingComponent>
     </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#existsOrExistedIn -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#existsOrExistedIn">
@@ -9445,6 +9462,24 @@
             </rdf:Description>
         </skos:changeNote>
     </owl:ObjectProperty>
+    <!-- https://www.ica.org/standards/RiC/ontology#isCertaintyAssociatedWithRelation -->
+    <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#isCertaintyAssociatedWithRelation">
+        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#thingIsConnectedToRelation"/>
+        <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#relationHasCertainty"/>
+        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#Certainty"/>
+        <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#Relation"/>
+        <rdfs:comment xml:lang="en">Inverse of 'relation has certainty' object property.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="es">es certeza asociada con la relación</rdfs:label>
+        <rdfs:label xml:lang="fr">est la certitude associée à la relation</rdfs:label>
+        <rdfs:label xml:lang="en">is certainty associated with relation</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-18</dc:date>
+                <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+    </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#isChildOf -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#isChildOf">
         <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#hasAncestor"/>
@@ -10737,22 +10772,46 @@
             </rdf:Description>
         </skos:changeNote>
     </owl:ObjectProperty>
-    <!-- https://www.ica.org/standards/RiC/ontology#isEvidencedBy -->
-    <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#isEvidencedBy">
-        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#relationConnects"/>
-        <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#evidences"/>
-        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#Relation"/>
-        <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#RecordResource"/>
-        <rdfs:comment xml:lang="en">Connects a Relation to a Record Resource that is used for proving is existence or describing it.</rdfs:comment>
+    <!-- https://www.ica.org/standards/RiC/ontology#isEvidenceForCertainty -->
+    <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#isEvidenceForCertainty">
+        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#isRelatedTo"/>
+        <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#certaintyHasEvidence"/>
+        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#RecordResource"/>
+        <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#Certainty"/>
+        <rdfs:comment xml:lang="en">Inverse of 'certainty has evidence' object property.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
-        <rdfs:label xml:lang="fr">est attestée par</rdfs:label>
-        <rdfs:label xml:lang="en">is evidenced by</rdfs:label>
-        <rdfs:label xml:lang="es">se evidencia en</rdfs:label>
+        <rdfs:label xml:lang="es">atestigua la certeza</rdfs:label>
+        <rdfs:label xml:lang="fr">atteste de la certitude</rdfs:label>
+        <rdfs:label xml:lang="en">is evidence for certainty</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-21</dc:date>
+                <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+    </owl:ObjectProperty>
+    <!-- https://www.ica.org/standards/RiC/ontology#isEvidenceForRelation -->
+    <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#isEvidenceForRelation">
+        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#thingIsConnectedToRelation"/>
+        <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#relationHasEvidence"/>
+        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#RecordResource"/>
+        <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#Relation"/>
+        <rdfs:comment xml:lang="en">Inverse of 'relation has evidence' object property.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="fr">atteste de la relation</rdfs:label>
+        <rdfs:label xml:lang="es">evidencia la relación</rdfs:label>
+        <rdfs:label xml:lang="en">is evidence for relation</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-21</dc:date>
+                <rdf:value xml:lang="en">Renamed the object property (was 'evidences'). Changed the labels accordingly.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2023-12-27</dc:date>
-                <rdf:value xml:lang="en">Renamed the object property (was 'has source') and reduced its domain to Relation (the domain was the union
-                    of Record Resource and Relation) and its range to Record Resource (the range was the union of Agent and Record Resource).
+                <rdf:value xml:lang="en">Renamed the object property (was 'is source of') and reduced its domain to Record Resource (the domain was
+                    the union of Record Resource and Agent) and its range to Relation (the range was the union of Record Resource and Relation).
                     Consequently updated the superproperty, the labels, and added a rico:RiCCMCorrespondingComponent. Same for the inverse object
                     property.</rdf:value>
             </rdf:Description>
@@ -10769,8 +10828,6 @@
                 <rdf:value xml:lang="en">Added a new rdfs:label in French.</rdf:value>
             </rdf:Description>
         </skos:changeNote>
-        <RiCCMCorrespondingComponent xml:lang="en">Object property implementation of RiC-RA05 (Source of Relation
-            attribute).</RiCCMCorrespondingComponent>
     </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#isExtentOf -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#isExtentOf">
@@ -17735,6 +17792,27 @@
             </rdf:Description>
         </skos:changeNote>
     </owl:ObjectProperty>
+    <!-- https://www.ica.org/standards/RiC/ontology#relationHasCertainty -->
+    <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#relationHasCertainty">
+        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#relationConnects"/>
+        <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#isCertaintyAssociatedWithRelation"/>
+        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#Relation"/>
+        <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#Certainty"/>
+        <rdfs:comment xml:lang="en">Connects an n-ary Relation to its Certainty.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="es">relación tiene como certeza</rdfs:label>
+        <rdfs:label xml:lang="fr">relation a pour certitude</rdfs:label>
+        <rdfs:label xml:lang="en">relation has certainty</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-18</dc:date>
+                <rdf:value xml:lang="en">Added in RiC-0 1.2.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+        <skos:scopeNote xml:lang="en">A given Certainty individual should be the target of at most one occurrence of this object property, i.e. two
+            different Relation individuals should not have a 'relation has certainty' object property with target the same Certainty
+            individual.</skos:scopeNote>
+    </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#relationHasContext -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#relationHasContext">
         <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#relationConnects"/>
@@ -17785,6 +17863,47 @@
                 <rdf:value xml:lang="en">Added in RiC-O 1.1.</rdf:value>
             </rdf:Description>
         </skos:changeNote>
+    </owl:ObjectProperty>
+    <!-- https://www.ica.org/standards/RiC/ontology#relationHasEvidence -->
+    <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#relationHasEvidence">
+        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#relationConnects"/>
+        <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#isEvidenceForRelation"/>
+        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#Relation"/>
+        <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#RecordResource"/>
+        <rdfs:comment xml:lang="en">Connects a Relation to a Record Resource that is used for proving is existence or describing it.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="es">relación está atestiguada por</rdfs:label>
+        <rdfs:label xml:lang="fr">relation est attestée par</rdfs:label>
+        <rdfs:label xml:lang="en">relation has evidence</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-21</dc:date>
+                <rdf:value xml:lang="en">Renamed the object property (was 'is evidenced by'). Changed its labels accordingly.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2023-12-27</dc:date>
+                <rdf:value xml:lang="en">Renamed the object property (was 'has source') and reduced its domain to Relation (the domain was the union
+                    of Record Resource and Relation) and its range to Record Resource (the range was the union of Agent and Record Resource).
+                    Consequently updated the superproperty, the labels, and added a rico:RiCCMCorrespondingComponent. Same for the inverse object
+                    property.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2023-11-02</dc:date>
+                <rdf:value xml:lang="en">Added a new rdfs:label in Spanish.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2023-08-28</dc:date>
+                <rdf:value xml:lang="en">Added a new rdfs:label in French.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+        <RiCCMCorrespondingComponent xml:lang="en">Object property implementation of RiC-RA05 (Source of Relation
+            attribute).</RiCCMCorrespondingComponent>
     </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#relationHasSource -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#relationHasSource">
@@ -18268,6 +18387,24 @@
         <skos:scopeNote xml:lang="en">This property "rolifies" the TemporalRelation class. It should be used only when you have to manage instances of
             the TemporalRelation class, to connect each instance to itself, in order to be able to infer, using OWL-RL and property paths, the two
             shortcuts corresponding to this n-ary class.</skos:scopeNote>
+    </owl:ObjectProperty>
+    <!-- https://www.ica.org/standards/RiC/ontology#thingInRelationWithCertainty -->
+    <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#thingInRelationWithCertainty">
+        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#isRelatedTo"/>
+        <owl:inverseOf rdf:resource="https://www.ica.org/standards/RiC/ontology#certaintyOfThingInRelation"/>
+        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#Thing"/>
+        <rdfs:range rdf:resource="https://www.ica.org/standards/RiC/ontology#Certainty"/>
+        <rdfs:comment xml:lang="en">Inverse of 'certainty of thing in relation' object property.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="fr">chose dans la relation a pour certitude</rdfs:label>
+        <rdfs:label xml:lang="es">cosa en la relación tiene como certeza</rdfs:label>
+        <rdfs:label xml:lang="en">thing in relation with certainty</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-21</dc:date>
+                <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
     </owl:ObjectProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#thingIsConnectedToRelation -->
     <owl:ObjectProperty rdf:about="https://www.ica.org/standards/RiC/ontology#thingIsConnectedToRelation">
@@ -19330,6 +19467,29 @@
             represented in two versions, one a Word document with an instantiation extent of 3 KB and the other a PDF file with an instantiation
             extent of 5 KB. </skos:scopeNote>
         <RiCCMCorrespondingComponent xml:lang="en">Corresponds to RiC-A04 (Carrier Extent attribute)</RiCCMCorrespondingComponent>
+    </owl:DatatypeProperty>
+    <!-- https://www.ica.org/standards/RiC/ontology#certaintyQualifier -->
+    <owl:DatatypeProperty rdf:about="https://www.ica.org/standards/RiC/ontology#certaintyQualifier">
+        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#Certainty"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+        <rdfs:comment xml:lang="en">A qualification, expressed as a literal term or e.g. on a certain scale, of the Certainty of a
+            Relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="es">calificador de certeza</rdfs:label>
+        <rdfs:label xml:lang="en">certainty qualifier</rdfs:label>
+        <rdfs:label xml:lang="fr">qualificatif de certitude</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-18</dc:date>
+                <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+        <skos:example xml:lang="en">absolute</skos:example>
+        <skos:example xml:lang="en">low</skos:example>
+        <skos:example xml:lang="en">98%</skos:example>
+        <skos:example xml:lang="en">10/20</skos:example>
+        <skos:scopeNote xml:lang="en">It is recommended that the value of this property be either drawn from a closed list of values or upon a certain
+            numerical scale.</skos:scopeNote>
     </owl:DatatypeProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#classification -->
     <owl:DatatypeProperty rdf:about="https://www.ica.org/standards/RiC/ontology#classification">
@@ -21242,7 +21402,7 @@
         <skos:changeNote>
             <rdf:Description>
                 <dc:date>2023-12-27</dc:date>
-                <rdf:value xml:lang="en">Renamed the datatype property (was 'certainty') and reduced its domain to Relation (the dmain was the union
+                <rdf:value xml:lang="en">Renamed the datatype property (was 'certainty') and reduced its domain to Relation (the domain was the union
                     of Event and Relation). Consequently updated the labels.</rdf:value>
             </rdf:Description>
         </skos:changeNote>
@@ -21263,6 +21423,28 @@
         <skos:example xml:lang="en">uncertain</skos:example>
         <skos:example xml:lang="en">unknown</skos:example>
         <RiCCMCorrespondingComponent xml:lang="en">Corresponds to RiC-RA01 (Certainty of Relation attribute)</RiCCMCorrespondingComponent>
+    </owl:DatatypeProperty>
+    <!-- https://www.ica.org/standards/RiC/ontology#relationIsUncertain -->
+    <owl:DatatypeProperty rdf:about="https://www.ica.org/standards/RiC/ontology#relationIsUncertain">
+        <rdfs:subPropertyOf rdf:resource="https://www.ica.org/standards/RiC/ontology#relationCertainty"/>
+        <rdfs:domain rdf:resource="https://www.ica.org/standards/RiC/ontology#Relation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment xml:lang="en">A boolean property to simply state that a Relation is uncertain or certain.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="es">relación es incierta</rdfs:label>
+        <rdfs:label xml:lang="fr">relation est incertaine</rdfs:label>
+        <rdfs:label xml:lang="en">relation is uncertain</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-21</dc:date>
+                <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+        <skos:scopeNote xml:lang="en">This property can be used either alone, or along with 'relationHasCertainty' property that connects the Relation
+            to an instance of the Certainty class, which could be described with further details, e.g. using 'certaintyQualifier' or
+            'certaintyHasEvidence'. It can prove useful, for instance, for easily identifying all the relations in a knowledge graph that are
+            uncertain. When this property is used with the value 'false', it means that there is a definite reason to believe that the Relation holds,
+            e.g. clear evidence for it.</skos:scopeNote>
     </owl:DatatypeProperty>
     <!-- https://www.ica.org/standards/RiC/ontology#relationSource -->
     <owl:DatatypeProperty rdf:about="https://www.ica.org/standards/RiC/ontology#relationSource">
@@ -22912,6 +23094,29 @@
             the record resource is instantiated as its nature will determine the environmental storage conditions and the prerequisites for and
             possible ways of accessing and using the record resource.</skos:scopeNote>
         <RiCCMCorrespondingComponent xml:lang="en">Corresponds to RiC-A05 (Carrier Type attribute)</RiCCMCorrespondingComponent>
+    </owl:Class>
+    <!-- https://www.ica.org/standards/RiC/ontology#Certainty -->
+    <owl:Class rdf:about="https://www.ica.org/standards/RiC/ontology#Certainty">
+        <rdfs:subClassOf rdf:resource="https://www.ica.org/standards/RiC/ontology#Concept"/>
+        <rdfs:comment xml:lang="en">The certainty of a Relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.ica.org/standards/RiC/ontology"/>
+        <rdfs:label xml:lang="en">Certainty</rdfs:label>
+        <rdfs:label xml:lang="es">Certeza</rdfs:label>
+        <rdfs:label xml:lang="fr">Certitude</rdfs:label>
+        <skos:changeNote>
+            <rdf:Description>
+                <dc:date>2026-12-18</dc:date>
+                <rdf:value xml:lang="en">Added in RiC-O 1.2.</rdf:value>
+            </rdf:Description>
+        </skos:changeNote>
+        <skos:scopeNote xml:lang="en">For a given Relation, it may be necessary to record information regarding its certainty - particularly when
+            doubts persist concerning its very existence, the participation of one of the source or target entities involved in the Relation, or the
+            accuracy of one of the context entities associated with that Relation (such as its date or location). The Certainty class and its
+            associated properties (such as 'certainty qualifier', 'certainty of thing in relation', and 'certainty has evidence') can be used in this
+            case, instead of the 'relation certainty' datatype property. An instance of the Certainty class should be associated with one - and only
+            one - Relation.</skos:scopeNote>
+        <RiCCMCorrespondingComponent xml:lang="en">Class implementation of RiC-RA01 (Certainty of a Relation attribute) (see also the
+            'relationCertainty' datatype property).</RiCCMCorrespondingComponent>
     </owl:Class>
     <!-- https://www.ica.org/standards/RiC/ontology#ChildRelation -->
     <owl:Class rdf:about="https://www.ica.org/standards/RiC/ontology#ChildRelation">
